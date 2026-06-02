@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Base Surfaces -->
+    <color name="background">#F4F3F0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_secondary">#FAFAF8</color>
+
+    <!-- Device Shell -->
+    <color name="shell">#1F1D1A</color>
+    <color name="shell_dark">#0D0B09</color>
+    <color name="shell_divider">#0C0B09</color>
+    <color name="shell_accent">#2A2724</color>
+
+    <!-- Borders -->
+    <color name="line">#E4E2DC</color>
+    <color name="line_secondary">#D6D3CC</color>
+
+    <!-- Text Colors -->
+    <color name="ink">#161514</color>
+    <color name="ink_secondary">#3A3833</color>
+    <color name="ink_tertiary">#6B6862</color>
+    <color name="ink_muted">#9D9A93</color>
+
+    <!-- Semantic Colors -->
+    <color name="accent">#1F4FD1</color>
+    <color name="accent_soft">#E8EEFB</color>
+
+    <color name="success">#1A7A3F</color>
+    <color name="success_soft">#E3F1E7</color>
+
+    <color name="danger">#B3261E</color>
+    <color name="danger_soft">#F9E6E4</color>
+
+    <color name="warning">#A05A00</color>
+    <color name="warning_soft">#FBEED7</color>
+
+    <color name="blocked">#6B6862</color>
+    <color name="blocked_soft">#ECEBE6</color>
+
+    <!-- Aliases -->
+    <color name="primary">#1F4FD1</color>
+    <color name="primary_light">#E8EEFB</color>
+    <color name="scaffold_color">#F4F3F0</color>
+    <color name="divider">#E4E2DC</color>
+    <color name="color_white">#FFFFFF</color>
+</resources>
