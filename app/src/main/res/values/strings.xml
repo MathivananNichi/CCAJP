@@ -27,6 +27,8 @@
     <string name="autoParts">Auto Parts India Pvt. Ltd.</string>
     <string name="controlCardDescription">Shop-floor execution system. Scan your badge to sign in and resume your assigned work order.</string>
     <string name="sapSync">SAP sync</string>
+
+    <string name="filter">Filters-2</string>
     <string name="completed">Completed</string>
     <string name="readyToStartStatus">Ready to start</string>
     <string name="ngBlocked">NG - Blocked</string>
@@ -157,6 +159,7 @@
     <string name="resume">Resume</string>
     <string name="skipCp">Skip CP</string>
     <string name="controlPts">Control Point</string>
+    <string name="searchText">Search by WO, item code, batch…</string>
     <string name="qcValidation">QC validation · Pressure leak test</string>
 
     <string name="or">OR</string>

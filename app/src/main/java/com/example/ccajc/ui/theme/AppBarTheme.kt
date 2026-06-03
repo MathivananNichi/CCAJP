@@ -9,7 +9,7 @@ object AppBarTheme {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun colors() = TopAppBarDefaults.topAppBarColors(
-        containerColor = AppColors.Purple40,
+        containerColor = AppColors.Surface,
         titleContentColor = AppColors.Ink,
         navigationIconContentColor = AppColors.Ink,
         actionIconContentColor = AppColors.Ink

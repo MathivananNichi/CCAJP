@@ -13,6 +13,11 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,10 +26,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.PersonOutline
@@ -39,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,9 +53,11 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.content.ContextCompat.checkSelfPermission
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavController
 import com.example.ccajc.R
 import com.example.ccajc.ui.components.CustomOutlinedButton
 import com.example.ccajc.ui.design_system.AppTextStyles
+import com.example.ccajc.ui.routes.AppRoutes
 import com.example.ccajc.ui.theme.AppColors
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.barcode.BarcodeScanning
@@ -57,16 +65,17 @@ import com.google.mlkit.vision.common.InputImage
 
 
 @Composable
-fun RightPanel(modifier: Modifier) {
+fun RightPanel(modifier: Modifier, navController: NavController) {
     val context = LocalContext.current
 
-    var isTapped by remember { mutableStateOf<Boolean>(false) }
+    var isTapped by remember { mutableStateOf(false) }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
-            isTapped = true
+            navController.navigate(AppRoutes.WORKORDERSCREEN)
+            //            isTapped = true
         } else {
             // Permission Denied
         }
@@ -77,7 +86,7 @@ fun RightPanel(modifier: Modifier) {
             .padding(56.dp)
     ) {
 
-        Column() {
+        Column {
             Text(
                 stringResource(R.string.signIn),
                 style = AppTextStyles.style12SemiBoldInkTertiary.copy(
@@ -91,7 +100,10 @@ fun RightPanel(modifier: Modifier) {
                     .weight(1f)
                     .dottedBorder()
                     .fillMaxSize()
-                    .background(color = AppColors.SurfaceSecondary)
+                    .background(
+                        color = AppColors.SurfaceSecondary,
+                        shape = RoundedCornerShape(8.dp)
+                    )
                     .clickable {
                         val temp = checkSelfPermission(
                             context,
@@ -100,7 +112,7 @@ fun RightPanel(modifier: Modifier) {
                         if (!temp) {
                             cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                         } else {
-                            isTapped = true
+                            navController.navigate(AppRoutes.WORKORDERSCREEN)
                         }
                     }
             ) {
@@ -112,52 +124,82 @@ fun RightPanel(modifier: Modifier) {
                         }
                     )
                 else
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Icon(
-                            Icons.Default.QrCodeScanner,
-                            contentDescription = null,
-                            tint = AppColors.Ink,
-                            modifier = Modifier.size(150.dp)
-                        )
-                        Text(
-                            stringResource(R.string.scanYourBadge),
-                            style = AppTextStyles.TextStyleBlack22
-
-                        )
-                        Text(
-                            stringResource(R.string.tapToSimulateBadgeScan),
-                            style = AppTextStyles.style14MediumBlocked
-
-                        )
-                    }
+                    QrScannerCard()
 
             }
-            Row(
-                modifier = Modifier.padding(vertical = 30.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(15.dp)
-            ) {
-                HorizontalDivider(
-                    modifier = Modifier.weight(1f), thickness = 0.5.dp
-                )
-                Text(
-
-                    stringResource(R.string.or),
-                    style = AppTextStyles.style12SemiBoldInkTertiary.copy(
-                        letterSpacing = 0.5.sp
-                    )
-                )
-                HorizontalDivider(
-                    modifier = Modifier.weight(1f), thickness = 0.5.dp
-                )
-            }
+            OrDivider()
 //            Spacer(modifier = Modifier.weight(1f))
             BottomButton()
         }
+    }
+}
+
+@Composable
+fun QrScannerCard() {
+    val infiniteTransition = rememberInfiniteTransition(
+        label = ""
+    )
+
+    val scale by infiniteTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.15f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(
+                durationMillis = 1500
+            ),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = ""
+    )
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Icon(
+            Icons.Default.QrCodeScanner,
+            contentDescription = null,
+            tint = AppColors.Ink,
+            modifier = Modifier
+                .size(150.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
+        )
+        Text(
+            stringResource(R.string.scanYourBadge),
+            style = AppTextStyles.TextStyleBlack22
+
+        )
+        Text(
+            stringResource(R.string.tapToSimulateBadgeScan),
+            style = AppTextStyles.style14MediumBlocked
+
+        )
+    }
+}
+
+@Composable
+fun OrDivider() {
+    Row(
+        modifier = Modifier.padding(vertical = 30.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        HorizontalDivider(
+            modifier = Modifier.weight(1f), thickness = 0.5.dp
+        )
+        Text(
+
+            stringResource(R.string.or),
+            style = AppTextStyles.style12SemiBoldInkTertiary.copy(
+                letterSpacing = 0.5.sp
+            )
+        )
+        HorizontalDivider(
+            modifier = Modifier.weight(1f), thickness = 0.5.dp
+        )
     }
 }
 
@@ -183,7 +225,7 @@ fun BottomButton() {
 fun QrScannerScreen(
     onQrCodeScanned: (String) -> Unit
 ) {
-    val context = LocalContext.current
+
     val lifecycleOwner = LocalLifecycleOwner.current
 
     AndroidView(
@@ -212,20 +254,14 @@ fun QrScannerScreen(
                         .also {
 
                             it.setAnalyzer(
-                                ContextCompat.getMainExecutor(ctx),
-                                object : ImageAnalysis.Analyzer {
-
-                                    override fun analyze(
-                                        imageProxy: ImageProxy
-                                    ) {
-                                        processImageProxy(
-                                            barcodeScanner,
-                                            imageProxy,
-                                            onQrCodeScanned
-                                        )
-                                    }
-                                }
-                            )
+                                ContextCompat.getMainExecutor(ctx)
+                            ) { imageProxy ->
+                                processImageProxy(
+                                    barcodeScanner,
+                                    imageProxy,
+                                    onQrCodeScanned
+                                )
+                            }
                         }
 
                     val cameraSelector =

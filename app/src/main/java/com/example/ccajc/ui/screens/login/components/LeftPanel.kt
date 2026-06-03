@@ -120,7 +120,7 @@ private fun HeaderCard() {
 
 @SuppressLint("ModifierFactoryUnreferencedReceiver")
 fun Modifier.dottedBorder(
-    color: Color=AppColors.LineSecondary,
+    color: Color = AppColors.LineSecondary,
     strokeWidth: Dp = 1.dp,
     cornerRadius: Dp = 8.dp
 ): Modifier = drawBehind {

@@ -9,24 +9,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ccajc.ui.design_system.AppTextStyles
 import com.example.ccajc.ui.design_system.ibmMono
 import com.example.ccajc.ui.theme.AppColors
+import org.w3c.dom.Text
 
 @Composable
-fun UserNameCard(userName: String) {
+fun UserNameCard(userName: String, size: Dp? = null,radius: Dp? = null, fontSize: TextUnit? = null) {
 
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(radius?:10.dp))
             .background(color = AppColors.Ink)
-            .size(44.dp), contentAlignment = Alignment.Center
+            .size(size ?: 44.dp), contentAlignment = Alignment.Center
     ) {
         Text(
             getStringValue(userName),
-            style = AppTextStyles.style12Bold.copy(letterSpacing = 0.6.sp)
+            style = AppTextStyles.style12Bold.copy(
+                letterSpacing = 0.6.sp,
+                fontSize = fontSize ?: AppTextStyles.style12Bold.fontSize
+            )
         )
     }
 }

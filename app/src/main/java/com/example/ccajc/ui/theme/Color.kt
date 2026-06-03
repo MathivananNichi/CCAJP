@@ -38,6 +38,7 @@ object AppColors {
     // Semantic Colors
     val Accent = Color(0xFF1F4FD1)
     val AccentSoft = Color(0xFFE8EEFB)
+    val Transparent = Color.Transparent
 
     val Success = Color(0xFF1A7A3F)
     val SuccessSoft = Color(0xFFE3F1E7)
