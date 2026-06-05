@@ -14,7 +14,7 @@ fun AppNavGraph() {
 
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.WORKORDERSCREEN
+        startDestination = AppRoutes.LOGIN
     ) {
 
         composable(AppRoutes.LOGIN) {

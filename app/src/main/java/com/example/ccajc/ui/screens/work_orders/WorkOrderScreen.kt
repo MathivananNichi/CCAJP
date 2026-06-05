@@ -1,35 +1,29 @@
 package com.example.ccajc.ui.screens.work_orders
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SettingsOverscan
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,7 +41,7 @@ import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.ccajc.R
@@ -56,14 +50,17 @@ import com.example.ccajc.ui.components.CustomButton
 import com.example.ccajc.ui.design_system.AppTextStyles
 import com.example.ccajc.ui.design_system.WorkOrderModifier
 import com.example.ccajc.ui.design_system.ibmSans
+import com.example.ccajc.ui.model.DummyConstants
 import com.example.ccajc.ui.screens.work_orders.components.WorkOrdersCard
+import com.example.ccajc.ui.screens.work_orders.viewmodel.WorkOrderViewModel
 import com.example.ccajc.ui.theme.AppColors
 import com.example.ccajc.ui.utils.WorkEnums
 
 @Composable
 fun WorkOrderScreen(navController: NavHostController) {
+    val viewmodel: WorkOrderViewModel = viewModel()
     Scaffold(
-        topBar = { CustomAppBar(isMainHeader = true, navController = navController) },
+        topBar = { CustomAppBar(isMainHeader  = true, navController = navController) },
     ) { innerPadding ->
         Box(
             modifier = Modifier
@@ -71,7 +68,7 @@ fun WorkOrderScreen(navController: NavHostController) {
 
         ) {
 
-            Column() {
+            Column {
                 Row(modifier = Modifier.padding(20.dp)) {
                     Column {
                         Text("Work orders", style = AppTextStyles.style26SemiBoldInk.ibmSans)
@@ -94,10 +91,18 @@ fun WorkOrderScreen(navController: NavHostController) {
                         })
                 }
 
-                CustomTabBar()
+                CustomTabBar(viewmodel)
                 SearchBar()
-                Box(modifier = Modifier.padding(20.dp)) {
-                    WorkOrdersCard(WorkEnums.INPROGRESS)
+                Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                    LazyColumn {
+                        items(10) { index ->
+                            WorkOrdersCard(WorkEnums.INPROGRESS)
+                            if (index < 10) {
+                                Spacer(modifier = Modifier.padding(10.dp))
+                            }
+                        }
+                    }
+
                 }
             }
         }
@@ -126,9 +131,7 @@ fun SearchBar() {
                 ) {
                     Icon(Icons.Default.Search, contentDescription = "Email")
                     Spacer(modifier = Modifier.width(8.dp))
-                    Box(
-
-                    ) {
+                    Box {
                         if (text.isEmpty()) {
                             Text(
                                 text = stringResource(R.string.searchText),
@@ -156,8 +159,9 @@ fun SearchBar() {
 
 
 @Composable
-fun CustomTabBar() {
-    Row(
+fun CustomTabBar(viewmodel: WorkOrderViewModel) {
+    val selectedIndex by viewmodel.selectedIndex.collectAsState()
+    LazyRow(
         modifier = Modifier
             .fillMaxWidth()
             .drawBehind {
@@ -171,15 +175,22 @@ fun CustomTabBar() {
             .padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        TabBarTextCard(stringResource(R.string.assignedToMe), 3, true)
-        TabBarTextCard(stringResource(R.string.myLine), 3, false)
-        TabBarTextCard(stringResource(R.string.readyToStart), 3, false)
-        TabBarTextCard(stringResource(R.string.blocked), 3, false)
+
+        items(DummyConstants.workOrderTabBar.size) { index ->
+            val model = DummyConstants.workOrderTabBar[index]
+            TabBarTextCard(
+                stringResource(model.title),
+                model.count,
+                selectedIndex == index
+            ) {
+                viewmodel.updateIndex(index)
+            }
+        }
     }
 }
 
 @Composable
-fun TabBarTextCard(title: String, count: Int, isSelected: Boolean = false) {
+fun TabBarTextCard(title: String, count: Int, isSelected: Boolean = false, onTap: () -> Unit) {
     val textColor: Color = if (isSelected) AppColors.Accent else AppColors.InkSecondary
     val lineColor: Color = if (isSelected) AppColors.Accent else AppColors.Transparent
 
@@ -194,9 +205,10 @@ fun TabBarTextCard(title: String, count: Int, isSelected: Boolean = false) {
                     end = Offset(size.width, size.height),
                     strokeWidth = 1.dp.toPx()
                 )
-            }
+            }.clickable { onTap() }
             .padding(bottom = 12.dp)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 16.dp)
+            ,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(

@@ -1,9 +1,11 @@
 package com.example.ccajc.ui.design_system
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.dp
 
 object Sizes {
+    val Radius999 = 999.dp
     val Radius8 = 8.dp
     val Radius12 = 12.dp
     val Radius16 = 16.dp
@@ -25,6 +27,9 @@ object Sizes {
 
     // padding
     val Padding4 = 4.dp
+
+    val Padding6: Dp = 6.dp
+    val Padding2: Dp = 2.dp
     val Padding8 = 8.dp
     val Padding12 = 12.dp
     val Padding16 = 16.dp
@@ -42,7 +47,6 @@ object Sizes {
     val Padding112 = 112.dp
     val Padding120 = 120.dp
     val Padding128 = 128.dp
-
 
 
 }
